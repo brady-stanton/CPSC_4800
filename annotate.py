@@ -21,7 +21,7 @@ labels = {
     ord("t"): "tuck",
     ord("p"): "pike",
     ord("w"): "twisting",
-    ord("t"): "straight",
+    ord("i"): "straight",
     ord("o"): "other"
 }
 
@@ -58,7 +58,7 @@ while True:
     cv2.imshow("Diving Annotator", preview)
 
     # set delay based on fps and whether the video is playing
-    delay = max(1, int(1000 / fps)) if playing else 0
+    delay = max(0.1, int(1000 / fps)) if playing else 0
     key = cv2.waitKey(delay) & 0xFF # waitKey returns a 32-bit integer, we only want the last 8 bits
 
     if key == ord("q"): # quit
@@ -75,17 +75,17 @@ while True:
         frame_num -= 1
         playing = False
 
-    elif key == ord("h"): # skip forward 20 frames
-        frame_num += 20
-
-    elif key == ord("f"): # skip backward 20 frames
-        frame_num -= 20
-
-    elif key == ord("l"): # skip forward 60 frames
+    elif key == ord("h"): # skip forward 60 frames
         frame_num += 60
 
-    elif key == ord("j"): # skip backward 60 frames
+    elif key == ord("f"): # skip backward 60 frames
         frame_num -= 60
+
+    elif key == ord("l"): # skip forward 180 frames
+        frame_num += 180
+
+    elif key == ord("j"): # skip backward 180 frames
+        frame_num -= 180
 
     elif key == ord("s"): # set start frame
         start_frame = frame_num
@@ -105,7 +105,7 @@ while True:
             playing = False
 
     elif playing: # if playing, advance to next frame
-        frame_num += 1
+        frame_num += 2
 
     frame_num = max(0, min(frame_num, total_frames - 1))
 
