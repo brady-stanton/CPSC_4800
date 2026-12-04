@@ -1,11 +1,9 @@
 import cv2
 import pandas as pd
 from pathlib import Path
-from tqdm import tqdm
+from tqdm import tqdm # for progress bar
 
 annotations = pd.read_csv("annotations.csv")
-print(annotations.columns.tolist())
-print(annotations.head())
 
 video_dir = Path("videos")
 output_dir = Path("dataset")
