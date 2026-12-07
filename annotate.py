@@ -97,7 +97,8 @@ while True:
                 "video": video_path.name,
                 "start_frame": start_frame,
                 "end_frame": frame_num,
-                "label": labels[key]
+                "label": labels[key],
+                "extracted": "no"
             })
 
             print("Saved:", annotations[-1])
