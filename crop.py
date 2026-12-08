@@ -9,6 +9,8 @@ video_rois = {
     "practice1": (6, 7, 923, 1506),
     "practice2": (6, 248, 985, 1653),
     "practice3": (299, 213, 893, 1320),
+    "practice4": (401, 342, 1079, 1540),
+    "practice5": (364, 458, 1065, 1350),
 }
 
 def crop_to_roi(image, name):
