@@ -23,3 +23,7 @@ annotate.py usage:
 After using annotate.py via "python annotate.py videos/{video_name}", use extract.py via "python extract.py".
 
 Then, open the dataset folder in your file explorer. Scroll through each frame to ensure that every image is placed in the proper folder. For tuck, pike, twisting, and straight, this is fairly straightforward. For "other," label starts and transitions in dives that don't fit neatly into other sections. This may not have as much data, but as long as the model has some category to place images that aren't one of the other options into, it is good.
+
+Use roi.py on a photo from each practice session recorded and use the mouse to mark where the region that divers might be in the air is. Take these coordinates and add to the set in crop.py, alongside the video name, so that each video gets cropped to that region. Run crop.py to create the dataset_cropped files which will be given to the model for training.
+
+I may add another cropping step which uses YOLO to detect humans and crop further to the diver themself midair for each image. Before this, I will test without to see if I can get a decent accuracy without this.
