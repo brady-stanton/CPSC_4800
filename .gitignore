@@ -1,1 +1,6 @@
 dataset/
+videos/
+.DS_Store
+__pycache__/
+dataset_cropped/.DS_Store
+dataset_cropped/.DS_Store
