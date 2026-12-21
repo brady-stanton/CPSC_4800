@@ -53,3 +53,14 @@ The videos used to create the dataset/ images are not included in this repositor
 The rest of the videos are named based on the diver they feature, or the location and/or time of the video of the divers. These videos consist of screen recordings I have taken on my phone over the years of exemplary dives for my own comparison and study of technique, so they were already available to me. Some remain available in instagram posts and highlights, Youtube, or elsewhere, and some are now harder to find. Being a male diver, all of these videos are of other male divers, unlike the practice videos which feature both men and women. So, this likely does create some issues with biases in the model.
 
 The repo does feature all images in both the dataset/ and dataset_cropped/ folders, but I have not included those images in the submission because there are thousands of images, which would be far too much for Gradescope.
+
+
+## Future Plans
+
+I plan to keep working on this project after this semester. To increase the accuracy of the model, especially for unfamiliar images with complicated backgrounds, I have a few ideas. 
+
+First, implementing YOLO detection to better crop the dataset could help. Since YOLO will select the region it detects most as a person, I likely have to modify its behavior to choose instead the region it leasts suspects is a person while still being over a certain threshold. 
+
+Next, though I expect that to help, I don't think it will solve all issues. I think the background inconsistency is likely a large source of error for the model. So, I plan to look into segmentation techniques to separate the cropped diver from the background of the image. This may be difficult for frames where the diver is rotating quickly, creating blurred edges, or on videos taken from a distance of low resolution camera which result in low quality frames, but I expect that it would greatly help the model's accuracy.
+
+Finally, once I have the model working more accurately for identifying positions, I would like to expand from a classifier to something more advanced which has the capability to take as input an entire video and classify the dive position, number of somersaults, and number of twists. If I could do this, I would be able to automatically classify any dive video by its standardized dive number, which would be helpful personally for sorting videos and also likely useful for others.
