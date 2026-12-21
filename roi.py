@@ -1,6 +1,6 @@
 import cv2
 
-image = cv2.imread("dataset/pike/practice3_0065555.jpg")
+image = cv2.imread("dataset/tuck/chn_3m_full_list_0001393.jpg")
 
 x, y, w, h = cv2.selectROI(
     "select diving region",
