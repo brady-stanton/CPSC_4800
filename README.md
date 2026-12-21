@@ -57,7 +57,7 @@ The videos used to create the dataset/ images are not included in this repositor
 
 The rest of the videos are named based on the diver they feature, or the location and/or time of the video of the divers. These videos consist of screen recordings I have taken on my phone over the years of exemplary dives for my own comparison and study of technique, so they were already available to me. Some remain available in instagram posts and highlights, Youtube, or elsewhere, and some are now harder to find. Being a male diver, all of these videos are of other male divers, unlike the practice videos which feature both men and women. So, this likely does create some issues with biases in the model.
 
-The repo does feature all images in both the dataset/ and dataset_cropped/ folders, but I have not included those images in the submission because there are thousands of images, which would be far too much for Gradescope.
+The repo does feature all images in the dataset_cropped/ folder, but I have not included those images in the submission because there are thousands of images, which would be far too much for Gradescope.
 
 
 ## Future Plans
