@@ -1,6 +1,13 @@
 # CPSC_4800
 Work for CPSC 4800: Computer Vision final project.
 
+For our final project, we created a diving image classifier. In diving, there are multiple body positions that a diver might occupy at any point in the air. These include tuck (squeezing into a ball while grabbing the shins with bent knees), pike (squeezing in half while grabbing underneath the legs, keeping them straight), straight (body in a fully straight line), and twisting (twisting along a vertical axis, usually with arms "wrapped" above/around head/chest). Each is distinctly identifiable from a glance to a human, despite similarities. We aimed to create a model so that a computer can also identify these positions given any image of a diver midair.
+
+Note: twisting isn't a "position" the same way that tuck, pike, and straight are in diving. Usually, a twisting dive contains multiple positions - a diver may start piking, then open up straight before twisting, then may pike again afterwards. But, it is a distinct visual body position which should be able to be classified in the same way, so it has been included.
+
+Note also: We also included a limited supply of "other" labeled frames in our dataset. These were meant to cover the time where the diver is midair, but either between the listed positions or displaying none of them. After a few practices, we stopped labeling the "other" position, because labeling between each position is quite laborious for little real impact on the classifier.
+
+## Files
 annotate.py: opens videos from videos folder, uses keyboard keys to label segments of the video as tuck, pike, straight, twisting, or other. Saves the series of frames labeled as a position to annotations.csv.
 
 extract.py: uses annotations.csv file alongside videos in videos folder to separate individual frames of video and place into respective position subfolders within dataset/ folder.
@@ -14,7 +21,6 @@ training.py: uses the dataset_cropped/ images to train a model for identifying p
 classify.py: classifies a given image filepath as tuck, pike, straight, twisting, or other based on diving_model.pth, created by the training step.
 
 ## Usage Instructions
-
 annotate.py: 
  * space bar: toggles pause/play
  * a: previous frame
@@ -47,7 +53,6 @@ With the current state, it seems to work fairly well for tuck, pike, and straigh
 
 
 ## What's not in the repo/submission
-
 The videos used to create the dataset/ images are not included in this repository on GitHub, because they are too large to be pushed. The videos for "practice1" through "practice5" are videos taken from a iPhone camera placed at various angles in the Kiphuth Exhibition Pool for most of the duration of a few of our team's practices. Recordings were taken at 1080p, 60fps. 
 
 The rest of the videos are named based on the diver they feature, or the location and/or time of the video of the divers. These videos consist of screen recordings I have taken on my phone over the years of exemplary dives for my own comparison and study of technique, so they were already available to me. Some remain available in instagram posts and highlights, Youtube, or elsewhere, and some are now harder to find. Being a male diver, all of these videos are of other male divers, unlike the practice videos which feature both men and women. So, this likely does create some issues with biases in the model.
@@ -56,7 +61,6 @@ The repo does feature all images in both the dataset/ and dataset_cropped/ folde
 
 
 ## Future Plans
-
 I plan to keep working on this project after this semester. To increase the accuracy of the model, especially for unfamiliar images with complicated backgrounds, I have a few ideas. 
 
 First, implementing YOLO detection to better crop the dataset could help. Since YOLO will select the region it detects most as a person, I likely have to modify its behavior to choose instead the region it leasts suspects is a person while still being over a certain threshold. 
