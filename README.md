@@ -27,3 +27,5 @@ Then, open the dataset folder in your file explorer. Scroll through each frame t
 Use roi.py on a photo from each practice session recorded and use the mouse to mark where the region that divers might be in the air is. Take these coordinates and add to the set in crop.py, alongside the video name, so that each video gets cropped to that region. Run crop.py to create the dataset_cropped files which will be given to the model for training.
 
 I may add another cropping step which uses YOLO to detect humans and crop further to the diver themself midair for each image. Before this, I will test without to see if I can get a decent accuracy without this.
+
+Without any YOLO detection and just my manual cropping, train simply with "python training.py". Then, you can run "python classify.py {image_path}" to test on any image of your choosing. It actually works fairly well (after the training takes 8 years)!
