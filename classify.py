@@ -33,6 +33,7 @@ def classify(image_path):
     ).convert("RGB")
 
     # locate and crop diver
+    # jk for now don't, if I make an auto-crop later I will add this in
     cropped = image
 
     if cropped is None:
