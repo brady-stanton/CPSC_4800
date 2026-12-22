@@ -20,6 +20,8 @@ training.py: uses the dataset_cropped/ images to train a model for identifying p
 
 classify.py: classifies a given image filepath as tuck, pike, straight, twisting, or other based on diving_model.pth, created by the training step.
 
+evaluate.py: evaluates the created diving_model.pth for multiple performance metrics, and creates confusion matrices.
+
 ## Usage Instructions
 annotate.py: 
  * space bar: toggles pause/play
@@ -48,6 +50,8 @@ I originally planned to add another cropping step which uses YOLO to detect huma
 Training can be run with "python training.py". This takes quite a while - 10 epochs over the many images.
 
 Then, the output diving_model.pth can be tested on any of the photos in the test_photos folder, which in their file names contain the correct position.
+
+Run "python evaluate.py" after training to test the generated diving_model on the dataset again to evaluate it based on a few metrics.
 
 With the current state, it seems to work fairly well for tuck, pike, and straight images which are of a decent resolution and have a distinct separation between the diver and the background. On uneven backgrounds and blurry or pixelated images, the model is less effective. Sometimes, it is very confidently incorrect. It seems to have a particularly hard time with twisters. This is fair, since one of the only distinguishing features between straight and twisting is the arm position, but it often thinks a twisting position is tuck or pike, with fairly high confidence, while leaving twisting as low as 0.01% in the case of "ryan_twist". Then, there are some that essentially baffle me - it is 85% certain that the "tyler_tuck" image, which is a pretty clear tuck, is a pike. Clearly, there are issues, but the root cause is harder to pinpoint.
 
